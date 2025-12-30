@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoja de Trabajo - Origen de la Tierra y el Universo</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f8ff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .contenedor {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+        }
+
+        .encabezado {
+            text-align: center;
+            border-bottom: 4px solid #db6015;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .encabezado h1 {
+            color: #244b5a;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .encabezado p {
+            color: #db6015;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .info-estudiante {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+            background: #f0f8ff;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #db6015;
+        }
+
+        .campo-estudiante {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .campo-estudiante label {
+            font-weight: bold;
+            color: #244b5a;
+            margin-bottom: 5px;
+            font-size: 0.95em;
+        }
+
+        .campo-estudiante input {
+            padding: 10px;
+            border: 2px solid #db6015;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1em;
+            background: #ffffff;
+            color: #244b5a;
+        }
+
+        .barra-puntuacion {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #db6015;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .puntos-obtenidos .numero {
+            color: #ffffff;
+            font-size: 1.8em;
+        }
+
+        .actividad {
+            background: #f0f8ff;
+            border-left: 5px solid #db6015;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+        }
+
+        .actividad-titulo {
+            color: #db6015;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .actividad-instrucciones {
+            color: #244b5a;
+            font-size: 0.95em;
+            margin-bottom: 20px;
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #f7be00;
+        }
+
+        .opcion {
+            background: #ffffff;
+            border: 2px solid #244b5a;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+            color: #244b5a;
+            display: flex;
+            align-items: center;
+        }
+
+        .opcion:hover {
+            background: #f7be00;
+            border-color: #db6015;
+            transform: translateX(5px);
+        }
+
+        .opcion input[type="radio"],
+        .opcion input[type="checkbox"] {
+            margin-right: 15px;
+            cursor: pointer;
+            width: 20px;
+            height: 20px;
+            accent-color: #db6015;
+        }
+
+        .opcion.seleccionada {
+            background: #db6015;
+            color: #ffffff;
+            border-color: #db6015;
+        }
+
+        .boton {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .boton-primario {
+            background: #db6015;
+            color: #ffffff;
+        }
+
+        .boton-primario:hover {
+            background: #993921;
+            transform: scale(1.05);
+        }
+
+        .boton-secundario {
+            background: #244b5a;
+            color: #ffffff;
+        }
+
+        .boton-secundario:hover {
+            background: #1a2a3a;
+            transform: scale(1.05);
+        }
+
+        .retroalimentacion {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            font-weight: bold;
+            animation: aparece 0.3s ease;
+        }
+
+        .retroalimentacion.mostrar {
+            display: block;
+        }
+
+        .retroalimentacion.correcta {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .retroalimentacion.incorrecta {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+
+        @keyframes aparece {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .contenedor-relacion {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .columna-relacion {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .elemento-relacion {
+            background: #ffffff;
+            border: 2px solid #db6015;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: bold;
+            color: #244b5a;
+        }
+
+        .elemento-relacion:hover {
+            background: #f7be00;
+            transform: scale(1.05);
+        }
+
+        .elemento-relacion.seleccionado {
+            background: #db6015;
+            color: #ffffff;
+        }
+
+        .elemento-relacion.correcto {
+            background: #28a745;
+            color: #ffffff;
+            border-color: #28a745;
+        }
+
+        .elemento-relacion.incorrecta {
+            background: #f8d7da;
+            color: #721c24;
+            border-color: #dc3545;
+        }
+
+        .lista-ordenable {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .item-ordenable {
+            background: #ffffff;
+            border: 2px solid #244b5a;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: move;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            color: #244b5a;
+            font-weight: bold;
+        }
+
+        .item-ordenable::before {
+            content: "⋮⋮";
+            color: #db6015;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.2em;
+        }
+
+        .item-ordenable:hover {
+            background: #f7be00;
+            border-color: #db6015;
+        }
+
+        .item-ordenable.correcto {
+            background: #28a745;
+            color: #ffffff;
+            border-color: #28a745;
+        }
+
+        .contenedor-afirmacion {
+            background: #ffffff;
+            border: 2px solid #db6015;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .texto-afirmacion {
+            flex: 1;
+            color: #244b5a;
+            font-size: 1.05em;
+            margin-right: 20px;
+        }
+
+        .botones-vf {
+            display: flex;
+            gap: 10px;
+        }
+
+        .boton-vf {
+            padding: 10px 20px;
+            border: 2px solid #db6015;
+            background: #ffffff;
+            color: #db6015;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            min-width: 80px;
+        }
+
+        .boton-vf:hover {
+            background: #db6015;
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        .boton-vf.seleccionado {
+            background: #db6015;
+            color: #ffffff;
+        }
+
+        .resultado-final {
+            background: #ffffff;
+            border: 3px solid #db6015;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .resultado-final.mostrar {
+            display: block;
+        }
+
+        .resultado-mensaje {
+            font-size: 1.3em;
+            color: #244b5a;
+            margin-bottom: 10px;
+        }
+
+        .resultado-puntos {
+            font-size: 2.5em;
+            color: #db6015;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .resultado-porcentaje {
+            font-size: 1.2em;
+            color: #244b5a;
+        }
+
+        .seccion-descarga {
+            background: #f7be00;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 30px;
+            border: 2px solid #db6015;
+        }
+
+        .seccion-descarga h3 {
+            color: #244b5a;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .botones-descarga {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .boton-descarga {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .boton-descarga.png {
+            background: #FF6B6B;
+            color: #ffffff;
+        }
+
+        .boton-descarga.png:hover {
+            background: #EE5A52;
+            transform: scale(1.05);
+        }
+
+        .boton-descarga.pdf {
+            background: #4A90E2;
+            color: #ffffff;
+        }
+
+        .boton-descarga.pdf:hover {
+            background: #357ABD;
+            transform: scale(1.05);
+        }
+
+        .pie-pagina {
+            text-align: center;
+            color: #244b5a;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #f7be00;
+            font-size: 0.9em;
+        }
+
+        .controles-actividad {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .contenedor {
+                padding: 20px;
+            }
+
+            .info-estudiante {
+                grid-template-columns: 1fr;
+            }
+
+            .contenedor-relacion {
+                grid-template-columns: 1fr;
+            }
+
+            .botones-descarga {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor" id="contenedor-imprimible">
+        <!-- ENCABEZADO -->
+        <div class="encabezado">
+            <h1>🌍 HOJA DE TRABAJO</h1>
+            <p>Origen de la Tierra y el Universo - 6to Grado</p>
+        </div>
+
+        <!-- INFORMACIÓN ESTUDIANTE -->
+        <div class="info-estudiante">
+            <div class="campo-estudiante">
+                <label for="nombre">Nombre del Estudiante:</label>
+                <input type="text" id="nombre" placeholder="Escribe tu nombre completo">
+            </div>
+            <div class="campo-estudiante">
+                <label for="fecha">Fecha:</label>
+                <input type="date" id="fecha">
+            </div>
+            <div class="campo-estudiante">
+                <label for="grado">Grado:</label>
+                <input type="text" id="grado" value="6to Grado" disabled>
+            </div>
+        </div>
+
+        <!-- BARRA DE PUNTUACIÓN -->
+        <div class="barra-puntuacion">
+            <span>Puntos Obtenidos:</span>
+            <span class="puntos-obtenidos"><span class="numero" id="puntos-actuales">0</span> / 4</span>
+        </div>
+
+        <!-- ACTIVIDAD 1 -->
+        <div class="actividad">
+            <div class="actividad-titulo">✍️ Actividad 1: La Formación de la Tierra</div>
+            <div class="actividad-instrucciones">
+                📌 Selecciona la respuesta correcta. (1 punto)
+            </div>
+            <div style="background: #ffffff; padding: 15px; border-radius: 5px; margin-bottom: 15px; color: #244b5a;">
+                <strong>¿Hace cuántos millones de años se formó la Tierra?</strong>
+            </div>
+            <label class="opcion" onclick="seleccionarOpcion1(0)">
+                <input type="radio" name="act1" value="0">
+                Hace aproximadamente 4.600 millones de años
+            </label>
+            <label class="opcion" onclick="seleccionarOpcion1(1)">
+                <input type="radio" name="act1" value="1">
+                Hace aproximadamente 2.200 millones de años
+            </label>
+            <label class="opcion" onclick="seleccionarOpcion1(2)">
+                <input type="radio" name="act1" value="2">
+                Hace aproximadamente 1.000 millones de años
+            </label>
+            <label class="opcion" onclick="seleccionarOpcion1(3)">
+                <input type="radio" name="act1" value="3">
+                Hace aproximadamente 8.900 millones de años
+            </label>
+            <div class="retroalimentacion" id="feedback1"></div>
+            <div class="controles-actividad">
+                <button class="boton boton-primario" onclick="verificarActividad1()">Verificar Respuesta</button>
+                <button class="boton boton-secundario" onclick="reiniciarActividad1()">Reintentar</button>
+            </div>
+        </div>
+
+        <!-- ACTIVIDAD 2 -->
+        <div class="actividad">
+            <div class="actividad-titulo">🔗 Actividad 2: Relaciona Conceptos</div>
+            <div class="actividad-instrucciones">
+                📌 Haz clic en un concepto de la izquierda y luego en su definición en la derecha. (1 punto)
+            </div>
+            <div class="contenedor-relacion">
+                <div class="columna-relacion">
+                    <div class="elemento-relacion" onclick="seleccionarElementoIzq(this, 'big-bang')">
+                        <strong>Big Bang</strong>
+                    </div>
+                    <div class="elemento-relacion" onclick="seleccionarElementoIzq(this, 'sistema-solar')">
+                        <strong>Sistema Solar</strong>
+                    </div>
+                    <div class="elemento-relacion" onclick="seleccionarElementoIzq(this, 'galaxia')">
+                        <strong>Galaxia</strong>
+                    </div>
+                </div>
+                <div class="columna-relacion">
+                    <div class="elemento-relacion" onclick="seleccionarElementoDer(this, 'galaxia')">
+                        Conjunto de millones de estrellas unidos por la gravedad
+                    </div>
+                    <div class="elemento-relacion" onclick="seleccionarElementoDer(this, 'big-bang')">
+                        Gran explosión que dio origen al universo
+                    </div>
+                    <div class="elemento-relacion" onclick="seleccionarElementoDer(this, 'sistema-solar')">
+                        El Sol y todos los planetas que orbitan a su alrededor
+                    </div>
+                </div>
+            </div>
+            <div class="retroalimentacion" id="feedback2"></div>
+            <div class="controles-actividad">
+                <button class="boton boton-primario" onclick="verificarActividad2()">Verificar Respuesta</button>
+                <button class="boton boton-secundario" onclick="reiniciarActividad2()">Reintentar</button>
+            </div>
+        </div>
+
+        <!-- ACTIVIDAD 3 -->
+        <div class="actividad">
+            <div class="actividad-titulo">📊 Actividad 3: Ordena los Eventos</div>
+            <div class="actividad-instrucciones">
+                📌 Arrastra los eventos en el orden correcto de ocurrencia (del primero al último). (1 punto)
+            </div>
+            <ul class="lista-ordenable" id="lista-ordenable">
+                <li class="item-ordenable" draggable="true" ondragstart="dragStart(event)" ondragend="dragEnd(event)" ondrop="drop(event)" ondragover="dragOver(event)" data-orden="2">
+                    Se forman los primeros continentes y océanos
+                </li>
+                <li class="item-ordenable" draggable="true" ondragstart="dragStart(event)" ondragend="dragEnd(event)" ondrop="drop(event)" ondragover="dragOver(event)" data-orden="0">
+                    Ocurre el Big Bang
+                </li>
+                <li class="item-ordenable" draggable="true" ondragstart="dragStart(event)" ondragend="dragEnd(event)" ondrop="drop(event)" ondragover="dragOver(event)" data-orden="3">
+                    Aparecen los primeros organismos en el agua
+                </li>
+                <li class="item-ordenable" draggable="true" ondragstart="dragStart(event)" ondragend="dragEnd(event)" ondrop="drop(event)" ondragover="dragOver(event)" data-orden="1">
+                    Se forma nuestro Sistema Solar y la Tierra
+                </li>
+            </ul>
+            <div class="retroalimentacion" id="feedback3"></div>
+            <div class="controles-actividad">
+                <button class="boton boton-primario" onclick="verificarActividad3()">Verificar Respuesta</button>
+                <button class="boton boton-secundario" onclick="reiniciarActividad3()">Reintentar</button>
+            </div>
+        </div>
+
+        <!-- ACTIVIDAD 4 -->
+        <div class="actividad">
+            <div class="actividad-titulo">❓ Actividad 4: Verdadero o Falso</div>
+            <div class="actividad-instrucciones">
+                📌 Indica si cada afirmación es Verdadera o Falsa. (1 punto)
+            </div>
+            <div class="contenedor-afirmacion">
+                <div class="texto-afirmacion">
+                    El universo tiene aproximadamente 13.800 millones de años de edad.
+                </div>
+                <div class="botones-vf">
+                    <button class="boton-vf" onclick="seleccionarVF(this, 'a4-1', true)">Verdadero</button>
+                    <button class="boton-vf" onclick="seleccionarVF(this, 'a4-1', false)">Falso</button>
+                </div>
+            </div>
+            <div class="retroalimentacion" id="feedback4"></div>
+            <div class="controles-actividad">
+                <button class="boton boton-primario" onclick="verificarActividad4()">Verificar Respuesta</button>
+                <button class="boton boton-secundario" onclick="reiniciarActividad4()">Reintentar</button>
+            </div>
+        </div>
+
+        <!-- RESULTADO FINAL -->
+        <div class="resultado-final" id="resultado-final">
+            <div class="resultado-mensaje">Excelente trabajo, <span id="nombre-resultado">Estudiante</span></div>
+            <div class="resultado-puntos" id="resultado-puntos-texto">0 / 4</div>
+            <div class="resultado-porcentaje">Calificación: <span id="porcentaje-resultado">0</span>%</div>
+        </div>
+
+        <!-- SECCIÓN DESCARGA -->
+        <div class="seccion-descarga">
+            <h3>📥 Descarga tu Resultado</h3>
+            <div class="botones-descarga">
+                <button class="boton-descarga png" onclick="descargarPNG()">
+                    📷 Descargar como PNG
+                </button>
+                <button class="boton-descarga pdf" onclick="descargarPDF()">
+                    📄 Descargar como PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- PIE DE PÁGINA -->
+        <div class="pie-pagina">
+            Colegio Escolaris | Ciencias Naturales | Lección: Origen de la Tierra y el Universo
+        </div>
+    </div>
+
+    <script>
+        // VARIABLES GLOBALES
+        let respuestasActividades = {
+            actividad1: null,
+            actividad2: { 'big-bang': null, 'sistema-solar': null, 'galaxia': null },
+            actividad3: null,
+            actividad4: null
+        };
+
+        let puntos = {
+            actividad1: 0,
+            actividad2: 0,
+            actividad3: 0,
+            actividad4: 0
+        };
+
+        document.getElementById('fecha').valueAsDate = new Date();
+
+        // ACTIVIDAD 1
+        function seleccionarOpcion1(indice) {
+            document.querySelectorAll('input[name="act1"]').forEach(input => input.checked = false);
+            document.querySelectorAll('input[name="act1"]').forEach((input, idx) => {
+                if (idx === indice) input.checked = true;
+            });
+            respuestasActividades.actividad1 = indice;
+            limpiarFeedback('feedback1');
+        }
+
+        function verificarActividad1() {
+            const feedback = document.getElementById('feedback1');
+            
+            if (respuestasActividades.actividad1 === null) {
+                mostrarFeedback('feedback1', false, 'Por favor, selecciona una opción.');
+                return;
+            }
+
+            if (respuestasActividades.actividad1 === 0) {
+                mostrarFeedback('feedback1', true, '✅ Correcto. La Tierra se formó hace 4.600 millones de años.');
+                if (puntos.actividad1 === 0) {
+                    puntos.actividad1 = 1;
+                    actualizarPuntos();
+                }
+            } else {
+                mostrarFeedback('feedback1', false, '❌ Incorrecto. Recuerda revisar el contenido sobre la edad de la Tierra.');
+            }
+        }
+
+        function reiniciarActividad1() {
+            respuestasActividades.actividad1 = null;
+            document.querySelectorAll('input[name="act1"]').forEach(input => input.checked = false);
+            limpiarFeedback('feedback1');
+        }
+
+        // ACTIVIDAD 2
+        let elementoSeleccionadoIzq = null;
+        let elementoIzqActual = null;
+
+        function seleccionarElementoIzq(elemento, concepto) {
+            document.querySelectorAll('.columna-relacion:first-child .elemento-relacion').forEach(el => {
+                el.classList.remove('seleccionado');
+            });
+            elemento.classList.add('seleccionado');
+            elementoSeleccionadoIzq = concepto;
+            elementoIzqActual = elemento;
+            limpiarFeedback('feedback2');
+        }
+
+        function seleccionarElementoDer(elemento, concepto) {
+            if (!elementoSeleccionadoIzq) {
+                mostrarFeedback('feedback2', false, 'Primero selecciona un concepto de la izquierda.');
+                return;
+            }
+
+            respuestasActividades.actividad2[elementoSeleccionadoIzq] = concepto;
+            
+            if (elementoSeleccionadoIzq === concepto) {
+                elemento.classList.add('correcto');
+                if (elementoIzqActual) {
+                    elementoIzqActual.classList.add('correcto');
+                }
+                mostrarFeedback('feedback2', true, '✅ ¡Relación correcta!');
+            } else {
+                elemento.classList.add('incorrecta');
+                mostrarFeedback('feedback2', false, '❌ Esa no es la relación correcta.');
+            }
+            
+            elementoSeleccionadoIzq = null;
+            elementoIzqActual = null;
+        }
+
+        function verificarActividad2() {
+            let todasCorrectas = 
+                respuestasActividades.actividad2['big-bang'] === 'big-bang' &&
+                respuestasActividades.actividad2['sistema-solar'] === 'sistema-solar' &&
+                respuestasActividades.actividad2['galaxia'] === 'galaxia';
+
+            if (!respuestasActividades.actividad2['big-bang'] || !respuestasActividades.actividad2['sistema-solar'] || !respuestasActividades.actividad2['galaxia']) {
+                mostrarFeedback('feedback2', false, 'Por favor, completa todas las relaciones.');
+                return;
+            }
+
+            if (todasCorrectas) {
+                mostrarFeedback('feedback2', true, '✅ Correcto. Has relacionado todos los conceptos correctamente.');
+                if (puntos.actividad2 === 0) {
+                    puntos.actividad2 = 1;
+                    actualizarPuntos();
+                }
+            } else {
+                mostrarFeedback('feedback2', false, '❌ Algunas relaciones son incorrectas. Revisa y vuelve a intentarlo.');
+            }
+        }
+
+        function reiniciarActividad2() {
+            respuestasActividades.actividad2 = { 'big-bang': null, 'sistema-solar': null, 'galaxia': null };
+            document.querySelectorAll('.columna-relacion .elemento-relacion').forEach(el => {
+                el.classList.remove('seleccionado', 'correcto', 'incorrecta');
+            });
+            elementoSeleccionadoIzq = null;
+            elementoIzqActual = null;
+            limpiarFeedback('feedback2');
+        }
+
+        // ACTIVIDAD 3
+        let draggedElement = null;
+
+        function dragStart(e) {
+            draggedElement = e.target;
+            e.target.style.opacity = '0.5';
+        }
+
+        function dragEnd(e) {
+            e.target.style.opacity = '1';
+        }
+
+        function dragOver(e) {
+            e.preventDefault();
+        }
+
+        function drop(e) {
+            e.preventDefault();
+            if (draggedElement && draggedElement !== e.target && e.target.classList.contains('item-ordenable')) {
+                let allItems = [...document.querySelectorAll('.item-ordenable')];
+                let draggedIndex = allItems.indexOf(draggedElement);
+                let targetIndex = allItems.indexOf(e.target);
+                
+                if (draggedIndex < targetIndex) {
+                    e.target.parentNode.insertBefore(draggedElement, e.target.nextSibling);
+                } else {
+                    e.target.parentNode.insertBefore(draggedElement, e.target);
+                }
+            }
+        }
+
+        function verificarActividad3() {
+            const items = document.querySelectorAll('.item-ordenable');
+            let secuenciaCorrecta = true;
+
+            items.forEach((item, index) => {
+                const orden = parseInt(item.dataset.orden);
+                item.classList.remove('correcto');
+                
+                if (orden === index) {
+                    item.classList.add('correcto');
+                } else {
+                    secuenciaCorrecta = false;
+                }
+            });
+
+            if (secuenciaCorrecta) {
+                mostrarFeedback('feedback3', true, '✅ Correcto. Has ordenado los eventos en la secuencia correcta.');
+                if (puntos.actividad3 === 0) {
+                    puntos.actividad3 = 1;
+                    actualizarPuntos();
+                }
+            } else {
+                mostrarFeedback('feedback3', false, '❌ El orden no es completamente correcto. Intenta nuevamente.');
+            }
+        }
+
+        function reiniciarActividad3() {
+            document.querySelectorAll('.item-ordenable').forEach(item => {
+                item.classList.remove('correcto');
+            });
+            
+            let items = Array.from(document.querySelectorAll('.item-ordenable'));
+            items.sort(() => Math.random() - 0.5);
+            items.forEach(item => {
+                document.getElementById('lista-ordenable').appendChild(item);
+            });
+            
+            limpiarFeedback('feedback3');
+        }
+
+        // ACTIVIDAD 4
+        function seleccionarVF(boton, id, valor) {
+            document.querySelectorAll(`button[onclick*="${id}"]`).forEach(btn => {
+                btn.classList.remove('seleccionado');
+            });
+            boton.classList.add('seleccionado');
+            respuestasActividades.actividad4 = valor;
+            limpiarFeedback('feedback4');
+        }
+
+        function verificarActividad4() {
+            if (respuestasActividades.actividad4 === null) {
+                mostrarFeedback('feedback4', false, 'Por favor, selecciona Verdadero o Falso.');
+                return;
+            }
+
+            if (respuestasActividades.actividad4 === true) {
+                mostrarFeedback('feedback4', true, '✅ Correcto. El universo tiene aproximadamente 13.800 millones de años.');
+                if (puntos.actividad4 === 0) {
+                    puntos.actividad4 = 1;
+                    actualizarPuntos();
+                }
+            } else {
+                mostrarFeedback('feedback4', false, '❌ Incorrecto. Revisa la información sobre la edad del universo.');
+            }
+        }
+
+        function reiniciarActividad4() {
+            respuestasActividades.actividad4 = null;
+            document.querySelectorAll(`button[onclick*="a4-1"]`).forEach(btn => {
+                btn.classList.remove('seleccionado');
+            });
+            limpiarFeedback('feedback4');
+        }
+
+        // UTILIDADES
+        function mostrarFeedback(id, esCorrecta, mensaje) {
+            const feedback = document.getElementById(id);
+            feedback.className = 'retroalimentacion mostrar';
+            feedback.classList.add(esCorrecta ? 'correcta' : 'incorrecta');
+            feedback.innerHTML = mensaje;
+        }
+
+        function limpiarFeedback(id) {
+            const feedback = document.getElementById(id);
+            feedback.className = 'retroalimentacion';
+            feedback.innerHTML = '';
+        }
+
+        function actualizarPuntos() {
+            const totalPuntos = Object.values(puntos).reduce((a, b) => a + b, 0);
+            document.getElementById('puntos-actuales').textContent = totalPuntos;
+            
+            if (totalPuntos > 0) {
+                mostrarResultadoFinal(totalPuntos);
+            }
+        }
+
+        function mostrarResultadoFinal(totalPuntos) {
+            const nombre = document.getElementById('nombre').value || 'Estudiante';
+            const porcentaje = Math.round((totalPuntos / 4) * 100);
+            
+            document.getElementById('nombre-resultado').textContent = nombre;
+            document.getElementById('resultado-puntos-texto').textContent = `${totalPuntos} / 4`;
+            document.getElementById('porcentaje-resultado').textContent = porcentaje;
+            document.getElementById('resultado-final').classList.add('mostrar');
+        }
+
+        // DESCARGAS SIMPLIFICADAS - SIN LIBRERÍAS EXTERNAS PROBLEMÁTICAS
+        function descargarPNG() {
+            const nombre = document.getElementById('nombre').value.trim() || 'Hoja_Trabajo';
+            const nombreArchivo = nombre.replace(/\s+/g, '_');
+            const boton = event.target;
+            const textoOriginal = boton.textContent;
+            
+            boton.disabled = true;
+            boton.textContent = '⏳ Generando...';
+            
+            setTimeout(() => {
+                try {
+                    const elemento = document.getElementById('contenedor-imprimible');
+                    
+                    // Usar html2canvas con configuración mínima
+                    if (typeof html2canvas !== 'undefined') {
+                        html2canvas(elemento, {
+                            backgroundColor: '#ffffff',
+                            scale: 1,
+                            useCORS: false,
+                            allowTaint: false,
+                            logging: false,
+                            windowHeight: elemento.scrollHeight,
+                            ignoreElements: function(node) {
+                                return node.classList && node.classList.contains('no-imprimir');
+                            }
+                        }).then(canvas => {
+                            // Convertir a PNG y descargar
+                            canvas.toBlob(blob => {
+                                const url = URL.createObjectURL(blob);
+                                const link = document.createElement('a');
+                                link.href = url;
+                                link.download = `${nombreArchivo}_Hoja_Trabajo.png`;
+                                link.click();
+                                URL.revokeObjectURL(url);
+                                boton.textContent = textoOriginal;
+                                boton.disabled = false;
+                                alert('✅ PNG descargado exitosamente');
+                            }, 'image/png', 0.95);
+                        }).catch(error => {
+                            console.log('html2canvas error:', error);
+                            boton.textContent = textoOriginal;
+                            boton.disabled = false;
+                            alert('Se abrirá la función de guardar:\n\n1. Click derecho en la página\n2. "Guardar como"\n3. Tipo: "Página web, solo HTML"\n4. Nombre: ' + nombreArchivo);
+                            window.print();
+                        });
+                    } else {
+                        throw new Error('html2canvas no disponible');
+                    }
+                } catch (error) {
+                    console.log('Error:', error);
+                    boton.textContent = textoOriginal;
+                    boton.disabled = false;
+                    alert('📌 Usa esta opción:\n\n1. Click derecho → "Guardar como"\n2. Elige PNG o PDF\n3. Nombre: ' + nombre);
+                    window.print();
+                }
+            }, 100);
+        }
+
+        function descargarPDF() {
+            const nombre = document.getElementById('nombre').value.trim() || 'Hoja_Trabajo';
+            const nombreArchivo = nombre.replace(/\s+/g, '_');
+            const boton = event.target;
+            const textoOriginal = boton.textContent;
+            
+            boton.disabled = true;
+            boton.textContent = '⏳ Generando...';
+            
+            setTimeout(() => {
+                try {
+                    const elemento = document.getElementById('contenedor-imprimible');
+                    
+                    if (typeof html2canvas !== 'undefined' && typeof jsPDF !== 'undefined') {
+                        html2canvas(elemento, {
+                            backgroundColor: '#ffffff',
+                            scale: 1,
+                            useCORS: false,
+                            allowTaint: false,
+                            logging: false,
+                            windowHeight: elemento.scrollHeight
+                        }).then(canvas => {
+                            const imgData = canvas.toDataURL('image/png');
+                            const imgWidth = 210;
+                            const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                            
+                            const jsPDFConstructor = window.jsPDF.jsPDF;
+                            const pdf = new jsPDFConstructor({
+                                orientation: 'portrait',
+                                unit: 'mm',
+                                format: 'a4'
+                            });
+                            
+                            let heightLeft = imgHeight;
+                            let position = 0;
+                            
+                            pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                            heightLeft -= 297;
+                            
+                            while (heightLeft > 0) {
+                                position = heightLeft - imgHeight;
+                                pdf.addPage();
+                                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                                heightLeft -= 297;
+                            }
+                            
+                            pdf.save(`${nombreArchivo}_Hoja_Trabajo.pdf`);
+                            boton.textContent = textoOriginal;
+                            boton.disabled = false;
+                            alert('✅ PDF descargado exitosamente');
+                        }).catch(error => {
+                            console.log('Error:', error);
+                            boton.textContent = textoOriginal;
+                            boton.disabled = false;
+                            alert('📌 Usa la función de impresión:\n\n1. Ctrl+P (Windows) o Cmd+P (Mac)\n2. "Guardar como PDF"\n3. Nombre: ' + nombre);
+                            window.print();
+                        });
+                    } else {
+                        throw new Error('Librerías no disponibles');
+                    }
+                } catch (error) {
+                    console.log('Error:', error);
+                    boton.textContent = textoOriginal;
+                    boton.disabled = false;
+                    alert('📌 Abre la función de impresión:\n\nCtrl+P (Windows)\nCmd+P (Mac)\n\nLuego selecciona "Guardar como PDF"');
+                    window.print();
+                }
+            }, 100);
+        }
+    </script>
+</body>
+</html>
